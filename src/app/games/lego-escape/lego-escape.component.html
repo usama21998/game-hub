@@ -1,0 +1,51 @@
+<div class="game-wrap">
+
+  <!-- HUD bar -->
+  <div class="hud-bar">
+    <div class="hud-timer-block">
+      <div class="hud-label">TIME LEFT</div>
+      <div class="hud-timer" [class.urgent]="timerUrgent">{{ timeLeft }}</div>
+    </div>
+    <div class="hud-status"
+         [class.status-open]="exitOpen && gameActive"
+         [class.status-closed]="!exitOpen">
+      <ng-container *ngIf="!gameOver && gameActive">
+        <span *ngIf="exitOpen && timeLeft > 15">🟢 EXIT IS OPEN — RUN!</span>
+        <span *ngIf="exitOpen && timeLeft <= 15">⚠️ HURRY! EXIT CLOSES IN {{ timeLeft }}s</span>
+      </ng-container>
+      <span *ngIf="!gameActive && !overlayVisible">PAUSED</span>
+    </div>
+    <div class="hud-controls">
+      W / ↑ — FORWARD<br>
+      S / ↓ — BACKWARD<br>
+      A ← / D → — STRAFE
+    </div>
+  </div>
+
+  <!-- Canvas -->
+  <div class="canvas-wrap">
+    <canvas #gameCanvas [width]="600" [height]="600"></canvas>
+
+    <!-- Overlay -->
+    <div class="overlay" *ngIf="overlayVisible">
+      <div class="ov-logo">▸ LEGO ◂</div>
+
+      <h1 class="ov-title" [class.win]="overlayType==='win'" [class.lose]="overlayType==='lose'" [class.start]="overlayType==='start'">
+        <ng-container *ngIf="overlayType==='start'">ESCAPE<br>ROOM</ng-container>
+        <ng-container *ngIf="overlayType==='win'">🏆 ESCAPED!</ng-container>
+        <ng-container *ngIf="overlayType==='lose'">💀 TRAPPED!</ng-container>
+      </h1>
+
+      <p class="ov-body">
+        <ng-container *ngIf="overlayType==='start'">NAVIGATE THE MAZE<br>REACH THE GREEN EXIT<br>BEFORE TIME RUNS OUT!</ng-container>
+        <ng-container *ngIf="overlayType==='win'">YOU MADE IT OUT!<br>CONGRATULATIONS!</ng-container>
+        <ng-container *ngIf="overlayType==='lose'">TIME RAN OUT!<br>THE EXIT IS SEALED FOREVER...</ng-container>
+      </p>
+
+      <button class="btn-start" (click)="startGame()">
+        {{ overlayType === 'start' ? '▶ START GAME' : '▶ PLAY AGAIN' }}
+      </button>
+    </div>
+  </div>
+
+</div>

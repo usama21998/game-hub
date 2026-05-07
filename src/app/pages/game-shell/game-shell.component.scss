@@ -1,0 +1,58 @@
+.shell-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--hub-bg);
+}
+
+.shell-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--hub-surface);
+  border-bottom: 1px solid var(--hub-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.btn-back {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--hub-border);
+  color: var(--hub-accent);
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    border-color: var(--hub-accent);
+    box-shadow: 0 0 10px rgba(245,197,24,0.3);
+  }
+}
+
+.shell-nav-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: var(--hub-text);
+}
+
+.nav-thumb { font-size: 18px; }
+.nav-spacer { flex: 1; }
+
+.shell-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}

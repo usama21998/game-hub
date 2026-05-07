@@ -1,0 +1,86 @@
+<div class="hub-root">
+
+  <!-- ── Starfield BG ── -->
+  <div class="stars" aria-hidden="true">
+    <span *ngFor="let s of [].constructor(80); let i = index"
+          class="star"
+          [style.left.%]="(i * 137.5) % 100"
+          [style.top.%]="(i * 97.3) % 100"
+          [style.animation-delay.s]="(i * 0.23) % 4"
+          [style.width.px]="(i % 3) + 1"
+          [style.height.px]="(i % 3) + 1">
+    </span>
+  </div>
+
+  <!-- ── Header ── -->
+  <header class="hub-header">
+    <div class="hub-logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">GAME HUB</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <p class="hub-tagline">SELECT YOUR GAME — INSERT COIN TO PLAY</p>
+    <div class="hub-ticker">
+      <span>● LEGO ESCAPE ROOM ● SNAKE ROYALE COMING SOON ● BREAKOUT X COMING SOON ●&nbsp;&nbsp;&nbsp;</span>
+      <span aria-hidden="true">● LEGO ESCAPE ROOM ● SNAKE ROYALE COMING SOON ● BREAKOUT X COMING SOON ●&nbsp;&nbsp;&nbsp;</span>
+    </div>
+  </header>
+
+  <!-- ── Games Grid ── -->
+  <main class="games-grid">
+    <div
+      *ngFor="let game of games; trackBy: trackById; let i = index"
+      class="game-card"
+      [class.available]="game.available"
+      [class.unavailable]="!game.available"
+      [class.hovered]="hoveredId === game.id"
+      [style.--accent]="game.accentColor"
+      [style.animation-delay.ms]="i * 80"
+      (mouseenter)="hoveredId = game.id"
+      (mouseleave)="hoveredId = null"
+      (click)="launch(game)"
+    >
+      <!-- Badge -->
+      <div *ngIf="game.badge" class="badge" [style.background]="game.badgeColor">
+        {{ game.badge }}
+      </div>
+
+      <!-- Thumbnail -->
+      <div class="card-thumb">{{ game.thumbnail }}</div>
+
+      <!-- Info -->
+      <div class="card-body">
+        <div class="card-tags">
+          <span *ngFor="let tag of game.tags" class="tag">{{ tag }}</span>
+        </div>
+        <h2 class="card-title">{{ game.title }}</h2>
+        <p class="card-subtitle">{{ game.subtitle }}</p>
+        <p class="card-desc">{{ game.description }}</p>
+      </div>
+
+      <!-- CTA -->
+      <div class="card-cta">
+        <button class="btn-play" [disabled]="!game.available">
+          <span *ngIf="game.available">▶ PLAY NOW</span>
+          <span *ngIf="!game.available">🔒 COMING SOON</span>
+        </button>
+      </div>
+
+      <!-- Decorative corner lines -->
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+    </div>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="hub-footer">
+    <span>GAME HUB v1.0</span>
+    <span class="sep">◆</span>
+    <span>{{ games.length }} GAMES REGISTERED</span>
+    <span class="sep">◆</span>
+    <span>{{ games.length - (games | availableCount) }} COMING SOON</span>
+  </footer>
+
+</div>

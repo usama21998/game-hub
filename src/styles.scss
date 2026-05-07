@@ -1,0 +1,60 @@
+/* ── Game Hub Global Styles ─────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --hub-bg:        #07080f;
+  --hub-surface:   #0e1120;
+  --hub-border:    #1e2640;
+  --hub-accent:    #f5c518;
+  --hub-accent2:   #e3000b;
+  --hub-accent3:   #00d4ff;
+  --hub-text:      #e8eaf0;
+  --hub-muted:     #4a5068;
+  --hub-green:     #00ff88;
+  --font-pixel:    'Press Start 2P', monospace;
+  --font-display:  'Orbitron', sans-serif;
+  --font-mono:     'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--hub-bg);
+  color: var(--hub-text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--hub-bg); }
+::-webkit-scrollbar-thumb { background: var(--hub-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--hub-muted); }
+
+/* Router transition */
+router-outlet + * {
+  display: block;
+  animation: fadeInUp 0.35s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scanlines overlay (global) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.07) 2px,
+    rgba(0,0,0,0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}

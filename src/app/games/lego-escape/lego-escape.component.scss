@@ -1,0 +1,149 @@
+.game-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── HUD ── */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 10px 28px;
+  background: rgba(0,0,0,0.7);
+  border: 2px solid #f5c518;
+  border-radius: 4px;
+  box-shadow: 0 0 24px rgba(245,197,24,0.25), inset 0 0 12px rgba(0,0,0,0.5);
+  width: 606px;
+}
+
+.hud-label {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: #888;
+  letter-spacing: 2px;
+  margin-bottom: 2px;
+}
+
+.hud-timer {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: 22px;
+  color: #f5c518;
+  text-shadow: 0 0 16px #f5c518;
+  min-width: 56px;
+
+  &.urgent {
+    color: #e3000b;
+    text-shadow: 0 0 16px #e3000b;
+    animation: urgentPulse 0.5s infinite;
+  }
+}
+
+@keyframes urgentPulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+.hud-status {
+  flex: 1;
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: #00ff88;
+  text-align: center;
+  text-shadow: 0 0 8px #00ff88;
+
+  &.status-closed {
+    color: #e3000b;
+    text-shadow: 0 0 8px #e3000b;
+  }
+}
+
+.hud-controls {
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  color: #444;
+  letter-spacing: 1px;
+  line-height: 1.9;
+  text-align: right;
+}
+
+/* ── Canvas wrapper ── */
+.canvas-wrap {
+  position: relative;
+}
+
+canvas {
+  display: block;
+  border: 3px solid #f5c518;
+  border-radius: 4px;
+  box-shadow: 0 0 40px rgba(245,197,24,0.2), 0 0 80px rgba(245,197,24,0.08);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ── Overlay ── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.88);
+  border-radius: 2px;
+  gap: 20px;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.ov-logo {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: 11px;
+  color: #e3000b;
+  letter-spacing: 8px;
+  text-shadow: 0 0 20px #e3000b;
+}
+
+.ov-title {
+  font-family: var(--font-pixel);
+  font-size: 24px;
+  letter-spacing: 4px;
+  text-align: center;
+  line-height: 1.5;
+
+  &.start { color: #f5c518; text-shadow: 0 0 30px #f5c518; }
+  &.win   { color: #00ff88; text-shadow: 0 0 30px #00ff88; }
+  &.lose  { color: #e3000b; text-shadow: 0 0 30px #e3000b; }
+}
+
+.ov-body {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: #aaa;
+  letter-spacing: 2px;
+  text-align: center;
+  line-height: 2.2;
+}
+
+.btn-start {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  padding: 14px 36px;
+  background: #f5c518;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  box-shadow: 0 6px 0 #a88000, 0 0 20px rgba(245,197,24,0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+
+  &:hover  { transform: translateY(-2px); box-shadow: 0 8px 0 #a88000, 0 0 28px rgba(245,197,24,0.6); }
+  &:active { transform: translateY(4px);  box-shadow: 0 2px 0 #a88000; }
+}
